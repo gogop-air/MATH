@@ -29,6 +29,10 @@ export class GraphStack {
     this.pinchDist = null;
     this._bind();
     this.resize();
+    if (window.ResizeObserver){
+  new ResizeObserver(() => this.resize()).observe(canvas.parentElement ?? canvas);
+}
+
   }
 
   _bind(){
@@ -45,7 +49,7 @@ export class GraphStack {
       this.canvas.setPointerCapture(e.pointerId);
       if (this.pointers.size === 2){
         const [a, b] = [...this.pointers.values()];
-        this.pinchDist = Math.abs(a.x - b.x) || 1;
+        this.pinchDist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
       }
     });
 
@@ -57,7 +61,7 @@ export class GraphStack {
       if (this.pointers.size === 2){
         // пинч: зум вокруг середины между пальцами
         const [a, b] = [...this.pointers.values()];
-        const d = Math.abs(a.x - b.x) || 1;
+        const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
         if (this.pinchDist) this._zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, this.pinchDist / d);
         this.pinchDist = d;
         return;
@@ -120,14 +124,22 @@ export class GraphStack {
   }
 
   resize(){
-    const r = this.canvas.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    this.canvas.width = r.width * dpr;
-    this.canvas.height = r.height * dpr;
-    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    this.w = r.width; this.h = r.height;
-    this.draw();
+  const c = this.canvas;
+  let r = c.getBoundingClientRect();
+  if (!r.width || !r.height){
+    const p = c.parentElement;
+    if (p) r = p.getBoundingClientRect();
   }
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.round(r.width), h = Math.round(r.height);
+  if (w < 2 || h < 2) return;           // canvas ещё не в лэйауте — не рисуем мусор
+  c.width = Math.round(w * dpr);
+  c.height = Math.round(h * dpr);
+  this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  this.w = w; this.h = h;
+  this.draw();
+}
+
 
   setSlides(slides){ this.slides = slides; }
 

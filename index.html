@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NEON MATH</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>NEON <span>MATH</span></h1>
+  </header>
+
+  <main>
+    <!-- Стопка слайдов одной задачи -->
+    <section class="stage">
+      <div class="top-bar">
+        <button id="prev" class="nav-btn" aria-label="Предыдущий">←</button>
+        <div id="slideTitle">стопка графиков</div>
+        <button id="next" class="nav-btn" aria-label="Следующий">→</button>
+      </div>
+
+      <div class="graph-wrap">
+        <div class="graph-head">
+          <span id="slideLabel" class="gl">—</span>
+          <span id="slideExpr" class="ge">—</span>
+        </div>
+        <canvas id="graph"></canvas>
+        <div id="dots" class="dots"></div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <button id="add" class="tool-btn" aria-label="Добавить функцию">+</button>
+      <button id="analyze" class="tool-btn" aria-label="Разбор">➤</button>
+      <button id="agentBtn" class="tool-btn" aria-label="Агент">💬</button>
+    </section>
+
+    <!-- Ввод формулы -->
+    <section id="addDialog" class="card hidden">
+      <input id="exprInput" placeholder="например: sin(x)/x" autocomplete="off">
+      <div class="row">
+        <button id="addOk">Добавить</button>
+        <button id="addCancel" class="ghost">Отмена</button>
+      </div>
+    </section>
+
+    <!-- Панель разбора — как была -->
+    <aside id="panel" class="card">
+      <h2>РАЗБОР ФУНКЦИИ</h2>
+      <div id="panelBody"><div class="empty-hint">Добавьте функцию «+» — здесь появится её разбор</div></div>
+    </aside>
+
+    <!-- Чат-агент: открывается кнопкой 💬 -->
+    <section id="chat" class="card hidden">
+      <h2>АГЕНТ <span id="chatModel" class="hint"></span></h2>
+      <div id="chatLog"></div>
+      <div class="row chat-row">
+        <input id="chatInput" placeholder="Например: добавь cos(x) и покрась в лайм" autocomplete="off">
+        <button id="chatSend">➤</button>
+      </div>
+    </section>
+
+    <div id="status"></div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
